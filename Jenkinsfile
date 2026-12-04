@@ -8,8 +8,19 @@ pipeline {
     }
 
     stage('Test') {
-      steps {
-        junit 'calc/lab2/java-app/build/test-results/*.xml'
+      parallel {
+        stage('Test') {
+          steps {
+            junit 'calc/lab2/java-app/build/test-results/*.xml'
+          }
+        }
+
+        stage('Java version') {
+          steps {
+            sh 'cd calc/lab2/java-app && java -cp build/classes CalculatorTest'
+          }
+        }
+
       }
     }
 
