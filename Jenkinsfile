@@ -27,6 +27,7 @@ pipeline {
     stage('Package') {
       steps {
         archiveArtifacts 'calc/lab2/java-app/build/calculator.jar'
+        sh 'cd calc/lab2/java-app && jar cfe build/calculator.jar Calculator -C build/classes .'
       }
     }
 
