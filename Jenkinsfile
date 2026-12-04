@@ -1,0 +1,11 @@
+pipeline {
+  agent any
+  stages {
+    stage('Build') {
+      steps {
+        sh 'rm -rf calc && git clone --depth 1 https://github.com/nouhakhyari-sys/jenkins-labs-template.git calc && cd calc/lab2/java-app && javac -d build/classes src/Calculator.java test/CalculatorTest.java'
+      }
+    }
+
+  }
+}
