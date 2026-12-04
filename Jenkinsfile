@@ -7,5 +7,11 @@ pipeline {
       }
     }
 
+    stage('Test') {
+      steps {
+        junit 'calc/lab2/java-app/build/test-results/*.xml'
+      }
+    }
+
   }
 }
