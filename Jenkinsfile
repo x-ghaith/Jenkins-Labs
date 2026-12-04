@@ -24,5 +24,11 @@ pipeline {
       }
     }
 
+    stage('Package') {
+      steps {
+        archiveArtifacts 'calc/lab2/java-app/build/calculator.jar'
+      }
+    }
+
   }
 }
